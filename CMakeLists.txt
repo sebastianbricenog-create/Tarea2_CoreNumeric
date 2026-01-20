@@ -7,6 +7,4 @@ add_executable(Tarea2_CoreNumeric
         main.cpp
         test.cpp
         CoreNumeric.h
-        test.cpp
 )
-
