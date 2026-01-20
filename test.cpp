@@ -1,6 +1,7 @@
 #include "CoreNumeric.h"
 #include <vector>
 #include <iostream>
+#include <string>
 
 using namespace std;
 
@@ -8,7 +9,6 @@ struct Coordenadas {
     double x, y;
     Coordenadas operator+(const Coordenadas& o) const { return {x + o.x, y + o.y}; }
     Coordenadas operator/(size_t n) const { return {x / (double)n, y / (double)n}; }
-    bool operator>(const Coordenadas& o) const { return (x + y) > (o.x + o.y); }
 };
 
 ostream& operator<<(ostream& os, const Coordenadas& c) {
@@ -22,7 +22,18 @@ int main() {
 
     cout << "Suma int: " << core_numeric::sum(v1) << endl;
     cout << "Media Coordenadas: " << core_numeric::mean(v2) << endl;
-    cout << "Max Variadic: " << core_numeric::max_variadic(10.5, 50.2, 30.1) << endl;
+    cout << "Varianza Variadica: " << core_numeric::variance_variadic(1, 2, 3, 4, 5) << endl;
+
+    /* CASOS DE PRUEBA DE CONCEPTS (Si se descomentan, el código no compila):
+
+       1. No es iterable:
+       int num = 10;
+       // core_numeric::sum(num);
+
+       2. No soporta division (para el mean):
+       vector<string> v3 = {"a", "b"};
+       // core_numeric::mean(v3);
+    */
 
     return 0;
 }
